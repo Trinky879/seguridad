@@ -7,6 +7,6 @@
 ## Paso 2 · El cambio
 - La regla que he puesto o cambiado (cópiala): he cambiado esta regla: iifname $VPN oifname $DMZ ip saddr $COMERCIAL ip daddr $TIENDA tcp dport 22 accept y la he cambiado por 	iifname $VPN oifname $DMZ ip saddr $COMERCIAL ip daddr $TIENDA tcp dport {443, 22} accept comment "Defensa"
 
-- En qué tabla y cadena, y por qué ahí: porque haya mas de un puerto ponemos los 
-- Lo que sale en la comprobación:
+- En qué tabla y cadena, y por qué ahí: porque haya mas de un puerto ponemos los {} con el 443 y el 22 para que puedan acceder ambos puertos
+- Lo que sale en la comprobación: Tienda online de bodegas antlantico
 - Pruebas del comprobador que cambian, y por qué: Al principio ejecutamos en el ./lab.sh enologa este comando: curl -s --max-time 3 http://172.16.20.10:443 y no nos sale nada, pero una vez que tengamos hecho la regla corectamente nos saldra la pagina de tienda online de bodegas atlantico sin cifrar
